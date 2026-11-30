@@ -64,6 +64,23 @@ class TestGenerationViewMethods(PODTemplateIntegrationTest):
         view.request.set("output_format", output_format)
         self.assertTrue(view.get_generation_format() == output_format)
 
+    def test_get_document_template(self):
+        """
+        By default, the file of the POD template is used.
+        """
+        view = self.portal.restrictedTraverse("@@document-generation")
+        self.assertEqual(
+            view.get_document_template(self.test_podtemplate),
+            self.test_podtemplate.get_file(),
+        )
+
+    def test_get_evaluator(self):
+        """
+        By default, the default appy evaluator is used.
+        """
+        view = self.portal.restrictedTraverse("@@document-generation")
+        self.assertIsNone(view.get_evaluator(self.test_podtemplate))
+
     def test__call__params_not_given(self):
         """
         __call__ receives 'template_uid' and 'output_format' as params, if it is None,

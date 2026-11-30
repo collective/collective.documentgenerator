@@ -208,6 +208,20 @@ class DocumentGenerationView(BrowserView):
         output_format = self.request.get("output_format")
         return output_format
 
+    def get_document_template(self, pod_template):
+        """
+        Return the file (having a 'data' attribute) used as template
+        to render 'pod_template', override it to render another file.
+        """
+        return pod_template.get_file()
+
+    def get_evaluator(self, pod_template):
+        """
+        Return the appy evaluator used to evaluate the expressions and statements
+        of 'pod_template', None means that the default appy evaluator is used.
+        """
+        return None
+
     def _render_document(
         self, pod_template, output_format, sub_documents, raiseOnError=False, **kwargs
     ):
@@ -217,7 +231,7 @@ class DocumentGenerationView(BrowserView):
         Subdocuments is a dictionnary of previously generated subtemplate
         that will be merged into the current generated document.
         """
-        document_template = pod_template.get_file()
+        document_template = self.get_document_template(pod_template)
         temp_filename = temporary_file_name(
             ".{extension}".format(extension=output_format)
         )
@@ -311,6 +325,7 @@ class DocumentGenerationView(BrowserView):
             html=True,
             optimalColumnWidths=optimalColumnWidths,
             distributeColumns=distributeColumns,
+            evaluator=self.get_evaluator(pod_template),
             stylesMapping=stylesMapping,
             stream=config.get_use_stream(),
             csvOptions=csvOptions,

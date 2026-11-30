@@ -13,6 +13,11 @@ Changelog
   Invalid Python literal values (plain text, `2026-01-01`, ...) are still kept as a string.
   (MOD-1077)
   [chris-adam]
+- Added `DocumentGenerationView.get_document_template` and `DocumentGenerationView.get_evaluator`
+  used by `_render_document` to get the file to render and the appy evaluator,
+  so they may be overridden to render another file than the POD template one
+  or to evaluate expressions with another evaluator.
+  [gbastien]
 
 4.0 (2025-08-26)
 ----------------
