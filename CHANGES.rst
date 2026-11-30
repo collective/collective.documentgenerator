@@ -4,7 +4,11 @@ Changelog
 3.51 (unreleased)
 -----------------
 
-- Nothing changed yet.
+- Added `DocumentGenerationView.get_document_template` and `DocumentGenerationView.get_evaluator`
+  used by `_render_document` to get the file to render and the appy evaluator,
+  so they may be overridden to render another file than the POD template one
+  or to evaluate expressions with another evaluator.
+  [gbastien]
 
 
 3.50 (2026-11-16)

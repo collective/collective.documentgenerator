@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from AccessControl import Unauthorized
+from appy.pod.evaluator import Compromiser
 from appy.shared.zip import unzip
 from collective.documentgenerator.config import get_column_modifier
 from collective.documentgenerator.config import get_raiseOnError_for_non_managers
@@ -64,6 +65,30 @@ class TestGenerationViewMethods(PODTemplateIntegrationTest):
         view = self.portal.restrictedTraverse('@@document-generation')
         view.request.set('output_format', output_format)
         self.assertTrue(view.get_generation_format() == output_format)
+
+    def test_get_document_template(self):
+        """
+        By default, the file of the POD template is used.
+        """
+        view = self.portal.restrictedTraverse('@@document-generation')
+        self.assertEqual(view.get_document_template(self.test_podtemplate),
+                         self.test_podtemplate.get_file())
+
+    def test_get_evaluator(self):
+        """
+        By default, the appy Compromiser evaluator is used,
+        unless the DOCUMENTGENERATOR_USE_COMPROMISER environment variable is empty.
+        """
+        view = self.portal.restrictedTraverse('@@document-generation')
+        initial_value = os.environ.pop('DOCUMENTGENERATOR_USE_COMPROMISER', None)
+        try:
+            self.assertIsInstance(view.get_evaluator(self.test_podtemplate), Compromiser)
+            os.environ['DOCUMENTGENERATOR_USE_COMPROMISER'] = ''
+            self.assertIsNone(view.get_evaluator(self.test_podtemplate))
+        finally:
+            os.environ.pop('DOCUMENTGENERATOR_USE_COMPROMISER', None)
+            if initial_value is not None:
+                os.environ['DOCUMENTGENERATOR_USE_COMPROMISER'] = initial_value
 
     def test__call__params_not_given(self):
         """
