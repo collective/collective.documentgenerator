@@ -9,6 +9,10 @@ Changelog
   so they may be overridden to render another file than the POD template one
   or to evaluate expressions with another evaluator.
   [gbastien]
+- Do not break when updating styles or applying the mailing page style on a
+  `ConfigurablePODTemplate` without `odt_file` (and not reusing another POD template),
+  a package may give the file to render with `DocumentGenerationView.get_document_template`.
+  [gbastien]
 
 
 3.50 (2026-11-16)
