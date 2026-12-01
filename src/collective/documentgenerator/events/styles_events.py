@@ -31,7 +31,7 @@ def update_styles_of_all_PODtemplate(style_template, event):
         pod_templates = catalog(object_provides=IPODTemplate.__identifier__)
         for brain in pod_templates:
             pod_template = brain.getObject()
-            if pod_template.has_linked_template() or \
+            if pod_template.has_linked_template() or not pod_template.odt_file or \
                     pod_template.odt_file.contentType != 'application/vnd.oasis.opendocument.text':
                 continue
             if pod_template.get_style_template() == style_template:
@@ -56,7 +56,8 @@ def update_PODtemplate_styles(pod_template, event):
     """
     if not pod_template.has_linked_template():
         style_template = pod_template.get_style_template()
-        if not style_template or pod_template.odt_file.contentType != 'application/vnd.oasis.opendocument.text':
+        if not style_template or not pod_template.odt_file or \
+                pod_template.odt_file.contentType != 'application/vnd.oasis.opendocument.text':
             return
         style_odt = style_template.odt_file
         style_template_file = create_temporary_file(style_odt, 'style_template.odt')
