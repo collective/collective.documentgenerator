@@ -36,6 +36,7 @@ def update_styles_of_all_PODtemplate(style_template, event):
             pod_template = brain.getObject()
             if (
                 pod_template.has_linked_template()
+                or not pod_template.odt_file
                 or pod_template.odt_file.contentType
                 != "application/vnd.oasis.opendocument.text"
             ):
@@ -64,6 +65,7 @@ def update_PODtemplate_styles(pod_template, event):
         style_template = pod_template.get_style_template()
         if (
             not style_template
+            or not pod_template.odt_file
             or pod_template.odt_file.contentType
             != "application/vnd.oasis.opendocument.text"
         ):

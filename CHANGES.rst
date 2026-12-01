@@ -13,6 +13,10 @@ Changelog
   Invalid Python literal values (plain text, `2026-01-01`, ...) are still kept as a string.
   (MOD-1077)
   [chris-adam]
+- Do not break when updating styles or applying the mailing page style on a
+  `ConfigurablePODTemplate` without `odt_file` (and not reusing another POD template),
+  a package may give the file to render with `DocumentGenerationView.get_document_template`.
+  [gbastien]
 
 4.0 (2025-08-26)
 ----------------

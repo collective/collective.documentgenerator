@@ -24,6 +24,18 @@ class TestEvents(PODTemplateIntegrationTest):
         style_template = self.portal.podtemplates.get("test_style_template")
         # just call the function to pass on code
         update_styles_of_all_PODtemplate(style_template, None)
+        # a POD template may have no odt_file when an integrating package
+        # gives the file to render, it is ignored when updating styles
+        api.content.create(
+            type="ConfigurablePODTemplate",
+            id="test_template_without_odt_file",
+            title=u"Template without odt file",
+            container=self.portal.podtemplates,
+            style_template=[style_template.UID()],
+            pod_formats=["odt"],
+            pod_portal_types=["Document"],
+        )
+        update_styles_of_all_PODtemplate(style_template, None)
 
     def test__update_template_styles(self):
         # style update is already tested in test_utils.py
