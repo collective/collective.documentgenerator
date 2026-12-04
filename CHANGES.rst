@@ -1,7 +1,7 @@
 Changelog
 =========
 
-3.51 (unreleased)
+3.51 (2026-12-04)
 -----------------
 
 - Added `DocumentGenerationView.get_document_template` and `DocumentGenerationView.get_evaluator`
